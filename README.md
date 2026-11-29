@@ -1,5 +1,11 @@
 # Mayanagri: Attendee Growth prototype (RISA Labs Growth APM assignment)
 
+**Live prototype:** https://kanta27.github.io/mayanagri-growth-center/ (fest site) · [Growth Center](https://kanta27.github.io/mayanagri-growth-center/growth.html)
+
+**Code:** https://github.com/kanta27/mayanagri-growth-center
+
+> GitHub Pages is static hosting, so the copilot runs its **offline analyst** there. To use real Gemini on the live link, either paste your own key in the copilot's ⚙ settings (it calls Google straight from your browser), or deploy this repo to Vercel with `GEMINI_API_KEY` set (see *Run it*).
+
 **Challenge A (Attendee Growth), Mumbai.** There are two linked surfaces:
 
 | Surface | File | What it does |
