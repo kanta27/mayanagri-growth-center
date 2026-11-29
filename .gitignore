@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local working files
+.vercel
+node_modules
+tools/gemini-src/
+Gemini_Generated_Image_*.png
+gemini-bus-green.png
+.impeccable/review/
+.impeccable/mocks/
+# local tooling caches
+.claude/
+.impeccable/
+# third-party assignment brief (not ours to republish)
+IIT Bombay - RISA Labs Growth APM Assignment.pdf

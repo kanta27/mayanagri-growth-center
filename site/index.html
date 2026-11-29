@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayanagri 2026 · Mumbai's college festival of the city of dreams</title>
+<meta name="description" content="Mayanagri: four nights of music, dance, street theatre and open-mic across a Powai campus, Mumbai. 18 to 21 December 2026. Free for students. Get your pass.">
+<meta name="theme-color" content="#1d1a57">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bungee-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/mural-hero.webp">
+<link rel="stylesheet" href="css/fonts.css?v=33">
+<link rel="stylesheet" href="css/fest.css?v=33">
+</head>
+<body>
+<a class="skip" href="#pass">Skip to the pass form</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Mayanagri home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffc917"/><path d="M8 27 L14 13 L20 23 L26 13 L32 27" fill="none" stroke="#14121c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Mayanagri</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#nights">Nights</a>
+    <a href="#line">The Line</a>
+    <a href="#passes">Passes</a>
+    <a href="growth.html" class="team">Growth Center</a>
+  </nav>
+  <a class="btn btn-yellow small" href="#pass">Get your pass</a>
+</header>
+
+<main id="top">
+  <!-- HERO: the wall -->
+  <section class="wall" aria-labelledby="title">
+    <div class="wall-art" data-depth="0.12" role="img" aria-label="Hand-painted mural of a Mumbai local train, a kaali-peeli taxi, the seafront at night and students dancing by a boombox"></div>
+    <div class="spray" aria-hidden="true"></div>
+    <div class="wall-copy">
+      <p class="hand">Mumbai, it's your city. It's your fest.</p>
+      <h1 id="title" class="painted"><span>Maya</span><span>nagri</span></h1>
+      <p class="when"><strong>18–21 Dec 2026</strong> · Powai, Mumbai · <strong>Free</strong> for students</p>
+      <ul class="tags" aria-label="Highlights">
+        <li>4 nights</li><li>Gully cyphers</li><li>Nukkad natak</li><li>Open-mic at the tapri</li>
+      </ul>
+    </div>
+
+    <!-- primary action, in its working form -->
+    <form class="flyer" id="pass" data-depth="0.28" novalidate aria-labelledby="pass-h">
+      <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+      <h2 id="pass-h">Get your free pass</h2>
+      <p class="hand small">Takes 20 seconds. We'll text you the QR.</p>
+      <label>Your name<input name="name" autocomplete="name" required minlength="2" placeholder="Aarav Shah"></label>
+      <label>College<input name="college" required list="colleges" placeholder="Start typing…"></label>
+      <datalist id="colleges"><option>IIT campus, Powai</option><option>VJTI, Matunga</option><option>St. Xavier's, Fort</option><option>Mithibai, Vile Parle</option><option>NMIMS, Vile Parle</option><option>Ruia, Matunga</option><option>KJ Somaiya, Vidyavihar</option><option>SP Jain, Andheri</option><option>DY Patil, Navi Mumbai</option></datalist>
+      <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@college.edu"></label>
+      <fieldset class="days">
+        <legend>Which nights?</legend>
+        <label><input type="checkbox" name="day" value="18" checked><span>Fri 18</span></label>
+        <label><input type="checkbox" name="day" value="19" checked><span>Sat 19</span></label>
+        <label><input type="checkbox" name="day" value="20"><span>Sun 20</span></label>
+        <label><input type="checkbox" name="day" value="21"><span>Mon 21</span></label>
+      </fieldset>
+      <label>Heard about us from
+        <select name="source">
+          <option value="C01">A campus ambassador</option>
+          <option value="C05">A friend's invite</option>
+          <option value="C04">My college club / fest committee</option>
+          <option value="C02">An Instagram / YouTube ad</option>
+          <option value="C03">A creator I follow</option>
+          <option value="C06">Google search</option>
+          <option value="C07">A community group</option>
+        </select>
+      </label>
+      <p class="err" role="alert" hidden></p>
+      <button class="btn btn-yellow" type="submit">Print my pass</button>
+    </form>
+
+    <!-- the issued pass -->
+    <div class="ticket-wrap" hidden>
+      <article class="ticket" aria-live="polite">
+        <header><span>Mayanagri Line</span><span>Second class · Student</span></header>
+        <div class="tk-body">
+          <div><small>Passenger</small><b data-k="name"></b></div>
+          <div><small>From</small><b data-k="college"></b></div>
+          <div><small>To</small><b>Mayanagri, Powai</b></div>
+          <div><small>Valid</small><b data-k="days"></b></div>
+          <div><small>Pass no.</small><b data-k="id"></b></div>
+        </div>
+        <svg class="qr" viewBox="0 0 21 21" aria-label="Pass QR code (demo)"></svg>
+        <footer>Show this at Gate 2 with your college ID · non-transferable</footer>
+      </article>
+      <button class="btn btn-ghost" type="button" data-again>Register a friend</button>
+    </div>
+  </section>
+
+  <!-- station announcement ticker -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Next station: Mayanagri</span><span>Platform no. 4 · four nights</span><span>Sham-e-Mumbai · main ground</span><span>Gully Cypher finals Sat 19</span><span>Nukkad natak all day, Chowk stage</span><span>Cutting chai · open mic · Tapri Lawn</span>
+    <span>Next station: Mayanagri</span><span>Platform no. 4 · four nights</span><span>Sham-e-Mumbai · main ground</span><span>Gully Cypher finals Sat 19</span><span>Nukkad natak all day, Chowk stage</span><span>Cutting chai · open mic · Tapri Lawn</span>
+  </div></div>
+
+  <!-- NIGHTS: paste-up posters -->
+  <section class="nights" id="nights" aria-labelledby="nights-h">
+    <div class="sec-head">
+      <h2 id="nights-h">Four nights on the wall</h2>
+      <p>Every night has one big draw, and the campus fills in around it. <span class="note">Lineup is illustrative for this prototype.</span></p>
+    </div>
+    <div class="posters">
+      <article class="poster" style="--tilt:-3deg">
+        <img src="assets/img/poster-1.webp" alt="Painted poster: a singer under concert lights before a crowd of raised hands" loading="lazy" width="640" height="640">
+        <div class="poster-copy"><b>Fri 18</b><h3>Sham-e-Mumbai</h3><p>Opening concert on the main ground. Indie to filmy, loud till 11.</p></div>
+      </article>
+      <article class="poster" style="--tilt:2.5deg">
+        <img src="assets/img/poster-2.webp" alt="Painted poster: two dancers leaping in a street battle beside dhol drums" loading="lazy" width="640" height="640">
+        <div class="poster-copy"><b>Sat 19</b><h3>Gully Cypher</h3><p>Inter-college hip-hop and dance battle, with dhol-tasha between rounds.</p></div>
+      </article>
+      <article class="poster" style="--tilt:-1.5deg">
+        <img src="assets/img/poster-3.webp" alt="Painted poster: street theatre actors performing in a circle of spectators" loading="lazy" width="640" height="640">
+        <div class="poster-copy"><b>Sun 20</b><h3>Nukkad Chowk</h3><p>Street theatre from 20 colleges, performed in the round. No stage, no seats.</p></div>
+      </article>
+      <article class="poster" style="--tilt:3deg">
+        <img src="assets/img/poster-4.webp" alt="Painted poster: a cutting chai glass beside a vintage microphone at a tea stall" loading="lazy" width="640" height="640">
+        <div class="poster-copy"><b>Mon 21</b><h3>Tapri Talks</h3><p>Open mic for poetry, stand-up and shayari, with chai on the house.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- THE LINE: route map of zones -->
+  <section class="line" id="line" aria-labelledby="line-h">
+    <div class="line-pin">
+      <div class="sec-head light">
+        <h2 id="line-h">Ride the Mayanagri Line</h2>
+        <p>The campus is one long route. Seven stops, one double-decker, and you can hop off anywhere. Keep scrolling to ride it.</p>
+      </div>
+      <div class="route" role="tablist" aria-label="Festival zones">
+        <svg class="track" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <path id="rail" d="M20 70 C 180 70, 220 30, 360 40 S 600 100, 720 70 S 900 40, 980 60" fill="none" stroke="#2c2a3d" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path d="M20 70 C 180 70, 220 30, 360 40 S 600 100, 720 70 S 900 40, 980 60" fill="none" stroke="#ffc917" stroke-width="3" stroke-dasharray="14 12" vector-effect="non-scaling-stroke"/>
+          <path class="travelled" d="M20 70 C 180 70, 220 30, 360 40 S 600 100, 720 70 S 900 40, 980 60" fill="none" stroke="#ff2e88" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <img class="bus" src="assets/img/bus.webp" alt="" aria-hidden="true" width="300" height="160">
+        <div class="stations"></div>
+      </div>
+      <div class="station-card" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- LAST EDITION: proof from the data -->
+  <section class="proof" aria-labelledby="proof-h">
+    <div class="sec-head">
+      <h2 id="proof-h">Last time, the gates got busy</h2>
+      <p>Counted the honest way: verified admissions only, every person counted once.</p>
+    </div>
+    <div class="stamps">
+      <div class="stamp"><b data-count="3625">0</b><span>students showed real interest</span></div>
+      <div class="stamp"><b data-count="2800">0</b><span>registered for a pass</span></div>
+      <div class="stamp hot"><b data-count="2050">0</b><span>walked through a verified gate</span></div>
+    </div>
+    <p class="source">Source: pilot-edition attendee records (synthetic CampusFest 2025 dataset, deduplicated; external visitors only).</p>
+  </section>
+
+  <!-- PASSES -->
+  <section class="passes" id="passes" aria-labelledby="passes-h">
+    <div class="sec-head light">
+      <h2 id="passes-h">Pick your pass</h2>
+      <p>No paid tiers. Students get in free; colleges that bring a crew get a faster gate.</p>
+    </div>
+    <div class="pass-row">
+      <div class="mini-ticket">
+        <h3>Student pass</h3><p class="price">Free</p>
+        <ul><li>Any of the four nights</li><li>All zones on the Line</li><li>College ID at the gate</li></ul>
+        <a class="btn btn-yellow" href="#pass">Get it</a>
+      </div>
+      <div class="mini-ticket pink">
+        <h3>Crew pass</h3><p class="price">10+ friends</p>
+        <ul><li>One QR for your whole college group</li><li>Fast lane at Gate 2</li><li>Reserved patch at Sham-e-Mumbai</li></ul>
+        <a class="btn btn-ink" href="#pass">Register your crew</a>
+      </div>
+      <div class="mini-ticket teal">
+        <h3>Competitor pass</h3><p class="price">Per event</p>
+        <ul><li>For cypher, nukkad and open-mic entries</li><li>Green-room access</li><li>Certificates and prize pool</li></ul>
+        <a class="btn btn-ink" href="#pass">Enter an event</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="hand">See you at the gate. Bring your dost.</p>
+    <p>Mayanagri is a fictional festival prototype built for the RISA Labs Growth APM assignment. Artwork generated with Google Gemini. Lineup, colleges and pass benefits are illustrative.</p>
+  </div>
+  <a class="btn btn-ghost" href="growth.html">Team: open the Growth Center →</a>
+</footer>
+
+<script src="js/fest.js?v=33" defer></script>
+</body>
+</html>

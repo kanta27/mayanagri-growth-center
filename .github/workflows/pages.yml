@@ -1,0 +1,35 @@
+# Deploys the static site (site/) to GitHub Pages on every push to main.
+# On Pages there is no server, so /api/copilot is absent and the copilot runs its offline analyst
+# automatically. For real Gemini on a live link, deploy the same repo to Vercel (Root Directory = site).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Remove server-only code from the static bundle
+        run: rm -rf site/api site/vercel.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

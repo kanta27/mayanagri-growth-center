@@ -1,0 +1,208 @@
+{
+ "source": "Attendee Dataset.xlsx",
+ "final": {
+  "people": 3625,
+  "registered": 2800,
+  "visitors": 2050,
+  "spend": 274000,
+  "status": {
+   "confirmed": 2500,
+   "cancelled": 183,
+   "waitlisted": 88,
+   "interested": 29
+  },
+  "campaigns": {
+   "C01": {
+    "spend": 42000,
+    "registered": 520,
+    "confirmed": 480,
+    "cancelled": 23,
+    "visitors": 390
+   },
+   "C02": {
+    "spend": 93000,
+    "registered": 680,
+    "confirmed": 580,
+    "cancelled": 60,
+    "visitors": 340
+   },
+   "C03": {
+    "spend": 59000,
+    "registered": 350,
+    "confirmed": 290,
+    "cancelled": 36,
+    "visitors": 175
+   },
+   "C04": {
+    "spend": 31000,
+    "registered": 450,
+    "confirmed": 420,
+    "cancelled": 18,
+    "visitors": 385
+   },
+   "C05": {
+    "spend": 19000,
+    "registered": 350,
+    "confirmed": 320,
+    "cancelled": 18,
+    "visitors": 275
+   },
+   "C06": {
+    "spend": 14000,
+    "registered": 250,
+    "confirmed": 225,
+    "cancelled": 17,
+    "visitors": 195
+   },
+   "C07": {
+    "spend": 16000,
+    "registered": 200,
+    "confirmed": 185,
+    "cancelled": 11,
+    "visitors": 165
+   }
+  },
+  "by_day": {
+   "2025-04-12": 1430,
+   "2025-04-13": 1345
+  },
+  "both_days": 725
+ },
+ "mar15": {
+  "people": 2393,
+  "registered": 1562,
+  "visitors": 0,
+  "spend": 189575,
+  "status": {
+   "confirmed": 1279,
+   "interested": 128,
+   "cancelled": 107,
+   "waitlisted": 48
+  },
+  "campaigns": {
+   "C01": {
+    "spend": 30100,
+    "registered": 318,
+    "confirmed": 277,
+    "cancelled": 15,
+    "visitors": 0
+   },
+   "C02": {
+    "spend": 67200,
+    "registered": 553,
+    "confirmed": 451,
+    "cancelled": 53,
+    "visitors": 0
+   },
+   "C03": {
+    "spend": 42700,
+    "registered": 180,
+    "confirmed": 136,
+    "cancelled": 17,
+    "visitors": 0
+   },
+   "C04": {
+    "spend": 17325,
+    "registered": 141,
+    "confirmed": 101,
+    "cancelled": 3,
+    "visitors": 0
+   },
+   "C05": {
+    "spend": 13650,
+    "registered": 106,
+    "confirmed": 85,
+    "cancelled": 5,
+    "visitors": 0
+   },
+   "C06": {
+    "spend": 9800,
+    "registered": 169,
+    "confirmed": 147,
+    "cancelled": 11,
+    "visitors": 0
+   },
+   "C07": {
+    "spend": 8800,
+    "registered": 95,
+    "confirmed": 82,
+    "cancelled": 3,
+    "visitors": 0
+   }
+  },
+  "by_day": {},
+  "both_days": 0
+ },
+ "apr11": {
+  "people": 3500,
+  "registered": 2800,
+  "visitors": 0,
+  "spend": 276500,
+  "status": {
+   "confirmed": 2500,
+   "cancelled": 183,
+   "waitlisted": 88,
+   "interested": 29
+  },
+  "campaigns": {
+   "C01": {
+    "spend": 42000,
+    "registered": 520,
+    "confirmed": 480,
+    "cancelled": 23,
+    "visitors": 0
+   },
+   "C02": {
+    "spend": 93000,
+    "registered": 680,
+    "confirmed": 580,
+    "cancelled": 60,
+    "visitors": 0
+   },
+   "C03": {
+    "spend": 61000,
+    "registered": 350,
+    "confirmed": 290,
+    "cancelled": 36,
+    "visitors": 0
+   },
+   "C04": {
+    "spend": 31000,
+    "registered": 450,
+    "confirmed": 420,
+    "cancelled": 18,
+    "visitors": 0
+   },
+   "C05": {
+    "spend": 19500,
+    "registered": 350,
+    "confirmed": 320,
+    "cancelled": 18,
+    "visitors": 0
+   },
+   "C06": {
+    "spend": 14000,
+    "registered": 250,
+    "confirmed": 225,
+    "cancelled": 17,
+    "visitors": 0
+   },
+   "C07": {
+    "spend": 16000,
+    "registered": 200,
+    "confirmed": 185,
+    "cancelled": 11,
+    "visitors": 0
+   }
+  },
+  "by_day": {},
+  "both_days": 0
+ },
+ "person_types": {
+  "external": 3625,
+  "internal": 40,
+  "staff": 10,
+  "test": 10
+ },
+ "manual_checkins": 305
+}

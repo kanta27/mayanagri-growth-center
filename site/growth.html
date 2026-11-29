@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Center · Mayanagri</title>
+<meta name="theme-color" content="#1d1a57">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css?v=33">
+<link rel="stylesheet" href="css/growth.css?v=33">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html" title="Back to the fest site">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffc917"/><path d="M8 27 L14 13 L20 23 L26 13 L32 27" fill="none" stroke="#14121c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span><b>Mayanagri</b> Growth Center</span>
+  </a>
+  <div class="timeline" aria-label="Snapshot date">
+    <button class="icon-btn play" type="button" aria-label="Replay the campaign over time" title="Replay over time">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    </button>
+    <div class="scrub">
+      <input type="range" id="asof" min="0" max="95" step="1" aria-label="As-of date">
+      <div class="marks" aria-hidden="true"></div>
+    </div>
+    <output class="asof-label" for="asof"></output>
+  </div>
+  <button class="btn-copilot" type="button" aria-expanded="true" aria-controls="copilot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Copilot
+  </button>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Views">
+    <a href="#overview" data-view="overview" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Overview</a>
+    <a href="#kpis" data-view="kpis">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Funnel &amp; KPIs</a>
+    <a href="#decisions" data-view="decisions">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 17l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Decisions</a>
+    <a href="#plan" data-view="plan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Plan &amp; bets</a>
+    <a href="#campaigns" data-view="campaigns">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 5V6zM16 9h3a2 2 0 010 4h-3M6 14l1.5 5h3L9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Campaigns</a>
+    <a href="#tasks" data-view="tasks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="4" width="5" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="4" width="4" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Tasks <span class="count" data-taskcount></span></a>
+    <a href="#data" data-view="data">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Data &amp; rules</a>
+  </nav>
+
+  <main class="main" id="main" tabindex="-1">
+    <!-- OVERVIEW -->
+    <section class="view" id="view-overview" aria-labelledby="h-ov">
+      <div class="view-head">
+        <h1 id="h-ov">Attendee growth</h1>
+        <p class="sub" data-phase></p>
+      </div>
+      <div class="kpis" data-kpis></div>
+      <article class="panel">
+        <header class="panel-h"><h2>What is driving performance</h2><p>Computed insights for this date. Ask the copilot to investigate any of them.</p></header>
+        <div class="insights" data-insights></div>
+      </article>
+      <div class="grid-2">
+        <article class="panel">
+          <header class="panel-h"><h2>Funnel</h2><p>External people only · distinct people at each stage</p></header>
+          <div data-funnel></div>
+        </article>
+        <article class="panel">
+          <header class="panel-h"><h2>Last 7 days</h2><p data-delta-label></p></header>
+          <div data-delta></div>
+        </article>
+      </div>
+      <article class="panel">
+        <header class="panel-h row">
+          <div><h2>Weekly trend</h2><p>New per week · bars = <span data-trend-name>registrations</span>, line = spend</p></div>
+          <div class="seg" role="radiogroup" aria-label="Trend metric">
+            <button role="radio" aria-checked="true" data-trend="registered">Registrations</button>
+            <button role="radio" aria-checked="false" data-trend="people">People</button>
+            <button role="radio" aria-checked="false" data-trend="visitors">Visitors</button>
+            <button role="radio" aria-checked="false" data-trend="clicks">Clicks</button>
+            <button role="radio" aria-checked="false" data-trend="cancellations">Cancellations</button>
+            <button role="radio" aria-checked="false" data-trend="optouts">Opt-outs</button>
+          </div>
+          <label class="chk"><input type="checkbox" data-cumulative> Cumulative</label>
+        </header>
+        <div data-trend-chart class="chart"></div>
+      </article>
+      <article class="panel">
+        <header class="panel-h row">
+          <div><h2>Campaign scorecard</h2><p>Attribution: the registration's recorded acquisition source. Verdict rules are in Data &amp; rules.</p></div>
+        </header>
+        <div class="table-wrap"><table class="score" data-score></table></div>
+      </article>
+      <article class="panel">
+        <header class="panel-h"><h2>Suggested reallocation</h2><p>Move half of the "stop" campaigns' spend into the "scale" campaigns, weighted by their efficiency. Recomputes with the timeline and any data change.</p></header>
+        <div data-realloc></div>
+      </article>
+      <article class="panel">
+        <header class="panel-h"><h2>Recent changes</h2><p>Every edit, applied decision and confirmed task, newest first. The full trail is in Data &amp; rules.</p></header>
+        <ol class="audit short" data-recent></ol>
+      </article>
+      <article class="panel live">
+        <header class="panel-h"><h2>Mayanagri 2026 sign-ups (live from the fest site)</h2><p>Passes issued from the public site in this browser, by "heard about us from". Kept separate from the historical dataset.</p></header>
+        <div data-live></div>
+      </article>
+    </section>
+
+    <!-- KPIS -->
+    <section class="view" id="view-kpis" hidden aria-label="Funnel and KPIs"></section>
+
+    <!-- DECISIONS -->
+    <section class="view" id="view-decisions" hidden aria-label="Scale, change, stop decisions"></section>
+
+    <!-- PLAN -->
+    <section class="view" id="view-plan" hidden aria-label="2026 plan and bets"></section>
+
+    <!-- CAMPAIGNS -->
+    <section class="view" id="view-campaigns" hidden aria-labelledby="h-c">
+      <div class="view-head row">
+        <div><h1 id="h-c">Campaigns</h1><p class="sub">Edit owner, status and caps. Every change is saved and the analytics recompute immediately.</p></div>
+        <button class="btn" type="button" data-open="new-campaign">New campaign</button>
+      </div>
+      <div class="camp-list" data-camp-list></div>
+      <div class="grid-2">
+        <form class="panel form" data-form="activity">
+          <header class="panel-h"><h2>Log daily activity</h2><p>Adds a spend/traffic row for a campaign. It flows into spend, CPR and the trend.</p></header>
+          <div class="fields">
+            <label>Campaign<select name="campaign" required data-camp-select></select></label>
+            <label>Date<input type="date" name="date" required min="2025-01-15" max="2025-04-20"></label>
+            <label>Spend (₹)<input type="number" name="spend" inputmode="numeric" step="1" required></label>
+            <label>Impressions<input type="number" name="impressions" min="0" value="0"></label>
+            <label>Clicks<input type="number" name="clicks" min="0" value="0"></label>
+            <label>Sessions<input type="number" name="sessions" min="0" value="0"></label>
+            <label>Form starts<input type="number" name="reg_starts" min="0" value="0"></label>
+          </div>
+          <button class="btn" type="submit">Log activity</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+        <form class="panel form" data-form="campaign" id="new-campaign">
+          <header class="panel-h"><h2>New campaign</h2><p>Planned campaigns appear in the scorecard and can carry tasks and logged spend.</p></header>
+          <div class="fields">
+            <label class="wide">Name<input name="name" required placeholder="e.g. Local-train station posters"></label>
+            <label>Channel<select name="channel"><option>ambassadors</option><option>paid_social</option><option>creators</option><option>college_partners</option><option>referrals</option><option>organic</option><option>community</option><option>offline</option><option>other</option></select></label>
+            <label>Owner<input name="owner" required list="owners"></label>
+            <label>Budget cap (₹)<input type="number" name="budget_cap" min="0"></label>
+            <label class="wide">Objective<input name="objective" placeholder="What should it move?"></label>
+          </div>
+          <datalist id="owners"><option>Meera Iyer</option><option>Arjun Verma</option><option>Nisha Rao</option><option>Dev Malhotra</option></datalist>
+          <button class="btn" type="submit">Create campaign</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view" id="view-tasks" hidden aria-labelledby="h-t">
+      <div class="view-head"><h1 id="h-t">Tasks &amp; actions</h1><p class="sub">Drag cards between columns or use the status menu. Overdue is measured against the as-of date.</p></div>
+      <form class="panel form inline" data-form="task">
+        <label class="grow">Task<input name="title" required placeholder="What needs doing?"></label>
+        <label>Campaign<select name="campaign" data-camp-select data-allow-none></select></label>
+        <label>Owner<input name="owner" list="owners"></label>
+        <label>Due<input type="date" name="due"></label>
+        <label>Priority<select name="priority"><option value="high">P0 · high</option><option value="medium" selected>P1 · medium</option><option value="low">P2 · low</option></select></label>
+        <button class="btn" type="submit">Add task</button>
+      </form>
+      <div class="task-filters" data-task-filters></div>
+      <div class="board" data-board></div>
+    </section>
+
+    <!-- DATA -->
+    <section class="view" id="view-data" hidden aria-labelledby="h-d">
+      <div class="view-head"><h1 id="h-d">Data &amp; rules</h1><p class="sub">Change the constraints, load changed data, and see what every number means.</p></div>
+      <div class="grid-2">
+        <form class="panel form" data-form="targets">
+          <header class="panel-h"><h2>Targets &amp; constraints</h2><p data-target-version></p></header>
+          <div class="fields">
+            <label>Identified people goal<input type="number" name="people_goal" min="0" required></label>
+            <label>Registration goal<input type="number" name="registration_goal" min="0" required></label>
+            <label>Verified visitor goal<input type="number" name="visitor_goal" min="0" required></label>
+            <label>Marketing budget ₹<input type="number" name="budget_inr" min="0" required></label>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Save targets</button><button class="btn ghost" type="button" data-target-restore>Restore source targets</button></div>
+          <p class="form-msg" role="status"></p>
+        </form>
+        <form class="panel form" data-form="import">
+          <header class="panel-h"><h2>Load changed data</h2><p>Upload a changed <b>workbook (.xlsx)</b>, or one table as <b>CSV</b> with the dataset's field names. The same rules as the build apply: duplicate IDs are removed, timestamps are IST, statuses use the latest version, and attendance counts external admitted + verified people only. <a href="data/Attendee-Dataset-original.xlsx" download>Download the original workbook</a> to edit and re-upload.</p></header>
+          <div class="fields">
+            <label>Table<select name="table">
+              <option value="workbook">Whole workbook (.xlsx)</option>
+              <option value="daily">campaign_daily (Daily Marketing)</option>
+              <option value="registrations">registrations</option>
+              <option value="history">registration_history</option>
+              <option value="checkins">checkins</option>
+              <option value="people">people</option>
+              <option value="targets">targets</option>
+            </select></label>
+            <label class="wide">File<input type="file" name="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required></label>
+          </div>
+          <button class="btn" type="submit">Load data</button>
+          <p class="form-msg" role="status"></p>
+          <ul class="imports" data-imports></ul>
+        </form>
+      </div>
+      <div class="grid-2">
+        <article class="panel"><header class="panel-h"><h2>Data quality</h2><p data-dq-origin></p></header><div data-dq></div></article>
+        <form class="panel form" data-form="assumptions">
+          <header class="panel-h"><h2>Projection assumptions</h2><p>Used only before the event. They are deliberately <b>not</b> the 2025 outcome: using the real result would leak the future into timeline replays.</p></header>
+          <div class="fields">
+            <label>Show-up rate of registrants<input type="number" name="showRate" min="0" max="1" step="0.01" required></label>
+            <label>Walk-ins as share of registered visitors<input type="number" name="walkinShare" min="0" max="1" step="0.01" required></label>
+            <label>Run-rate window (days)<input type="number" name="runRateDays" min="1" max="60" step="1" required></label>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Save assumptions</button></div>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+      <article class="panel">
+        <header class="panel-h row"><div><h2>Daily marketing records</h2><p>Edit any value inline: spend, clicks, sessions and form starts flow into every metric, verdict and copilot answer. Edits are an overlay; the source is never changed. Showing the latest 40 rows on or before the timeline date.</p></div>
+          <label>Campaign<select data-de-camp></select></label></header>
+        <div class="table-wrap"><table class="score de" data-de></table></div>
+      </article>
+      <div class="grid-2">
+        <article class="panel prose" data-rules></article>
+        <article class="panel">
+          <header class="panel-h"><h2>Audit trail</h2><p>Every saved change, newest first.</p></header>
+          <ol class="audit" data-audit></ol>
+          <div class="actions">
+            <button class="btn ghost" type="button" data-export>Export state (JSON)</button>
+            <button class="btn danger" type="button" data-reset>Reset to original dataset</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- COPILOT -->
+  <aside class="copilot" id="copilot" aria-label="Growth copilot">
+    <header class="cp-h">
+      <div>
+        <h2>Growth Copilot</h2>
+        <p class="cp-mode" data-mode></p>
+      </div>
+      <button class="icon-btn" type="button" data-settings aria-label="Copilot settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <form class="cp-settings" hidden data-settings-form>
+      <label class="chk"><input type="checkbox" name="useServer" checked> Use the server's Gemini when it is configured</label>
+      <label>Your own Gemini key (optional override)<input type="password" name="key" autocomplete="off" placeholder="Leave empty to use the server"></label>
+      <label>Model for your key<select name="model"><option>gemini-2.5-flash</option><option>gemini-2.5-flash-lite</option><option>gemini-2.5-pro</option><option>gemini-2.0-flash</option></select></label>
+      <p class="hint">Order: your key → the server's Gemini (key kept on the server) → the offline analyst. If Gemini fails for any reason (bad key, quota, timeout, network), the offline analyst answers from the same live data. Your key stays in this browser only.</p>
+      <div class="row-btns"><button class="btn small" type="submit">Save</button><button class="btn ghost small" type="button" data-clear-chat>Clear chat</button></div>
+    </form>
+    <div class="cp-log" data-log aria-live="polite"></div>
+    <div class="chips" data-chips></div>
+    <form class="cp-input" data-ask>
+      <label class="sr" for="q">Ask the copilot</label>
+      <textarea id="q" rows="2" placeholder="Ask about campaigns, the funnel, budget…" required></textarea>
+      <button class="send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </aside>
+</div>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/engine.js?v=33"></script>
+<script src="js/kpi-view.js?v=33"></script>
+<script src="js/decisions-view.js?v=33"></script>
+<script src="js/strategy.js?v=33"></script>
+<script src="js/plan-view.js?v=33"></script>
+<script src="js/copilot.js?v=33"></script>
+<script src="js/growth.js?v=33"></script>
+</body>
+</html>
